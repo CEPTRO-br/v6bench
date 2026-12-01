@@ -5,6 +5,7 @@ HOSTNAME="$(/usr/bin/hostname)"
 if [ -f /shared/shared_data/scanapi_mode ]; then
     # shellcheck disable=SC1091
     . /shared/env/test_vars.env
+    . /shared/env/base_domain.env
     if [ -f /shared/env/credentials.env ]; then
         . /shared/env/credentials.env
     fi

@@ -44,7 +44,7 @@ Automated test execution using ScanAPI, based on an OpenAPI specification.
 3. Generate the DNS configuration and zone files:
 
    ```bash
-   python3 v6bench/zonefile_creator.py <test_domain>
+   python3 v6bench/setup_dns.py <test_domain>
    ```
 
 4. Generate the ScanAPI test template:
@@ -80,7 +80,7 @@ Hands-on testing: the lab opens one `xterm` terminal per client node (4 in total
 2. Generate the DNS configuration and zone files:
 
    ```bash
-   python3 v6bench/zonefile_creator.py <test_domain>
+   python3 v6bench/setup_dns.py <test_domain>
    ```
 
 3. Run the lab:

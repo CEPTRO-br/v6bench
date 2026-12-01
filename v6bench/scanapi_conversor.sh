@@ -110,7 +110,6 @@ grep -Po '(?<=\$\{)\w+(?=\})' scanapi.yaml |\
     grep -vFx 'BASE_URL' |\
     sort -u |\
     sed 's/^/export /;s/$/=""/' > "${TEST_VARS_PATH}"
-echo 'export BASE_DOMAIN="" # add here the same domain you used in the "zonefile_creator.py" script' >> "${TEST_VARS_PATH}"
 echo 'export BASE_PROTO="https" # set here http or https for the requests' >> "${TEST_VARS_PATH}"
 
 python3 "${SCRIPT_PATH}/add_host_header.py"

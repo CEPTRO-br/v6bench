@@ -109,11 +109,15 @@ def main():
 
     SCRIPT_PATH = Path(__file__).resolve().parent
     BIND_PATH = f"{SCRIPT_PATH}/kathara/dns/etc/bindfiles"
+    ENV_PATH = f"{SCRIPT_PATH}/kathara/shared/env/"
 
     args = parseargs()
 
-    zf_string = build_zf_string(args)
+    env_vars = f"export BASE_DOMAIN=\"{args.domain}\"\n"
+    with open(f"{ENV_PATH}/base_domain.env", "w") as f:
+        f.write(env_vars)
 
+    zf_string = build_zf_string(args)
     with open(f"{BIND_PATH}/db.lab", "w") as f:
         f.write(zf_string)
 

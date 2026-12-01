@@ -6,7 +6,8 @@ sysctl -w net.ipv6.conf.all.forwarding=1
 mkdir -p /dev/net /var/spool/tayga
 [ -c /dev/net/tun ] || mknod /dev/net/tun c 10 200
 
-source /shared/env/test_vars.env
+# shellcheck disable=SC1091
+. /shared/env/base_domain.env
 BASE_IPV6="$(dig "${BASE_DOMAIN}" @8.8.8.8 aaaa +short +cd +do |head -1)" # tags 'cd' and 'do' are included to avoid nat64 resolver
 
 cat > /etc/tayga.conf <<CONF
