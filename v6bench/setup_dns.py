@@ -114,6 +114,7 @@ def main():
     args = parseargs()
 
     env_vars = f"export BASE_DOMAIN=\"{args.domain}\"\n"
+    Path(ENV_PATH).mkdir(parents=True, exist_ok=True)
     with open(f"{ENV_PATH}/base_domain.env", "w") as f:
         f.write(env_vars)
 
